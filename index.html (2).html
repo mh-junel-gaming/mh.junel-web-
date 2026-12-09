@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MH JUNEL | Official Brand & Creator Hub</title>
+    
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Identity Services (GIS) SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        bengali: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#06070a',
+                        carbon: '#0B0D13',
+                        graphite: '#141722',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'floatSlow 9s ease-in-out infinite',
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 4s linear infinite',
+                        'orb-drift': 'orbDrift 14s ease-in-out infinite alternate',
+                        'grid-pan': 'gridPan 24s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-16px) rotate(2deg)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        },
+                        orbDrift: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(35px, -25px) scale(1.08)' },
+                            '100%': { transform: 'translate(-25px, 20px) scale(0.96)' },
+                        },
+                        gridPan: {
+                            '0%': { backgroundPosition: '0px 0px' },
+                            '100%': { backgroundPosition: '48px 48px' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Deep Editing Studio Dark Theme (#06070a) */
+        body {
+            background-color: #06070a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Studio Viewport Perspective Grid */
+        .studio-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+            animation: gridPan 24s linear infinite;
+        }
+
+        /* Animated Metallic Silver & Cyan Chrome Typography */
+        .text-chrome {
+            background: linear-gradient(120deg, #FFFFFF 0%, #E0F2FE 30%, #A855F7 50%, #38BDF8 70%, #F8FAFC 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        /* Studio Viewfinder Corner Brackets */
+        .hud-bracket {
+            position: relative;
+        }
+        .hud-bracket::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            border-top: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-right: 1.5px solid rgba(56, 189, 248, 0.45);
+            pointer-events: none;
+        }
+
+        /* Premium Glass Card */
+        .premium-card {
+            background: linear-gradient(180deg, rgba(18, 21, 32, 0.80) 0%, rgba(9, 11, 17, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Mouse Spotlight Glow */
+        .premium-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(56, 189, 248, 0.09),
+                transparent 42%
+            );
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .premium-card:hover::before {
+            opacity: 1;
+        }
+
+        /* RGB Waveform Animation Bars */
+        @keyframes waveBounce {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .wave-bar {
+            transform-origin: bottom;
+            animation: waveBounce 1.4s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(2n) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(3n) { animation-delay: 0.45s; }
+        .wave-bar:nth-child(4n) { animation-delay: 0.7s; }
+        .wave-bar:nth-child(5n) { animation-delay: 0.95s; }
+
+        /* Social Media Brand Hover Glow & Rotation Animations */
+        .social-icon-wrap {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* 1. YouTube */
+        .social-yt:hover {
+            border-color: rgba(255, 0, 0, 0.55);
+            box-shadow: 0 15px 40px -10px rgba(255, 0, 0, 0.38), inset 0 0 20px rgba(255, 0, 0, 0.08);
+            transform: translateY(-6px) scale(1.02);
+        }
+        .social-yt:hover .social-icon-wrap {
+            background: #FF0000;
+            color: #FFFFFF;
+            transform: scale(1.14) rotate(-6deg);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.75);
+        }
+
+        /* 2. Facebook */
+        .social-fb:hover {
+            border-color: rgba(24, 119, 242, 0.55);
+            box-shadow: 0 15px 40px -10px rgba(24, 119, 242, 0.38), inset 0 0 20px rgba(24, 119, 242, 0.08);
+            transform: translateY(-6px) scale(1.02);
+        }
+        .social-fb:hover .social-icon-wrap {
+            background: #1877F2;
+            color: #FFFFFF;
+            transform: scale(1.14) rotate(6deg);
+            box-shadow: 0 0 25px rgba(24, 119, 242, 0.75);
+        }
+
+        /* 3. Instagram */
+        .social-ig:hover {
+            border-color: rgba(225, 48, 108, 0.55);
+            box-shadow: 0 15px 40px -10px rgba(225, 48, 108, 0.38), inset 0 0 20px rgba(225, 48, 108, 0.08);
+            transform: translateY(-6px) scale(1.02);
+        }
+        .social-ig:hover .social-icon-wrap {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #FFFFFF;
+            transform: scale(1.14) rotate(-6deg);
+            box-shadow: 0 0 25px rgba(225, 48, 108, 0.75);
+        }
+
+        /* 4. TikTok */
+        .social-tt:hover {
+            border-color: rgba(0, 242, 234, 0.55);
+            box-shadow: 0 15px 40px -10px rgba(0, 242, 234, 0.32), 0 10px 30px -10px rgba(255, 0, 80, 0.28);
+            transform: translateY(-6px) scale(1.02);
+        }
+        .social-tt:hover .social-icon-wrap {
+            background: #000000;
+            color: #FFFFFF;
+            border: 1px solid rgba(0, 242, 234, 0.85);
+            transform: scale(1.14) rotate(6deg);
+            box-shadow: -3px -2px 16px rgba(0, 242, 234, 0.65), 3px 2px 16px rgba(255, 0, 80, 0.65);
+        }
+
+        /* 5. Telegram */
+        .social-tg:hover {
+            border-color: rgba(36, 161, 222, 0.6);
+            box-shadow: 0 15px 40px -10px rgba(36, 161, 222, 0.38), inset 0 0 20px rgba(36, 161, 222, 0.08);
+            transform: translateY(-6px) scale(1.02);
+        }
+        .social-tg:hover .social-icon-wrap {
+            background: #24A1DE;
+            color: #FFFFFF;
+            transform: scale(1.14) rotate(-6deg);
+            box-shadow: 0 0 25px rgba(36, 161, 222, 0.75);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #06070a; }
+        ::-webkit-scrollbar-thumb { background: #272b3b; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    </style>
+</head>
+<body class="bg-obsidian studio-grid-bg text-white antialiased selection:bg-sky-400 selection:text-black min-h-screen flex flex-col">
+
+    <!-- Top Editing Timeline Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-[80] bg-white/5 pointer-events-none">
+        <div id="timelineScrollBar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-purple-500 to-rose-500 shadow-[0_0_12px_rgba(56,189,248,0.85)] transition-all duration-75"></div>
+    </div>
+
+    <!-- Interactive Studio Timeline & HUD Particle Canvas Background -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-85"></canvas>
+
+    <!-- Ambient Color-Grading Nebula Orbs (Cyan, Violet & Crimson) -->
+    <div class="fixed top-[-15%] left-[8%] w-[65vw] max-w-2xl h-[380px] bg-sky-500/[0.09] rounded-full blur-[130px] pointer-events-none z-0 animate-orb-drift"></div>
+    <div class="fixed top-[25%] right-[-10%] w-[60vw] max-w-xl h-[360px] bg-purple-600/[0.10] rounded-full blur-[135px] pointer-events-none z-0 animate-orb-drift" style="animation-delay: -5s;"></div>
+    <div class="fixed bottom-[-10%] left-[20%] w-[65vw] max-w-2xl h-[340px] bg-rose-500/[0.07] rounded-full blur-[140px] pointer-events-none z-0 animate-orb-drift" style="animation-delay: -9s;"></div>
+
+    <!-- Floating Editing Studio HUD Badges (Decorative Background Layer) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
+        <!-- Top-Left Camera Viewfinder Mark -->
+        <div class="hidden sm:flex items-center gap-2 fixed top-24 left-6 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-sky-400/20 text-[10px] font-mono text-sky-300/75 animate-float-slow">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+            <span>REC &bull; 4K 60FPS</span>
+        </div>
+
+        <!-- Top-Right LUT Badge -->
+        <div class="hidden md:flex items-center gap-2 fixed top-28 right-8 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-purple-400/20 text-[10px] font-mono text-purple-300/75 animate-float" style="animation-delay: -2s;">
+            <i class="fa-solid fa-sliders text-purple-400"></i>
+            <span>LUT &bull; CINE-PRO v2</span>
+        </div>
+
+        <!-- Bottom-Left RAW Color Badge -->
+        <div class="hidden lg:flex items-center gap-2 fixed bottom-20 left-8 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-emerald-400/20 text-[10px] font-mono text-emerald-300/70 animate-float" style="animation-delay: -4s;">
+            <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i>
+            <span>16-BIT RAW GRADE</span>
+        </div>
+
+        <!-- Bottom-Right Timeline Timecode -->
+        <div class="hidden sm:flex items-center gap-2 fixed bottom-20 right-6 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-[10px] font-mono text-zinc-400/80 animate-float-slow" style="animation-delay: -3s;">
+            <i class="fa-solid fa-film text-sky-400"></i>
+            <span id="hudTimecode">00:01:24:18</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. VISITOR ONE-CLICK GMAIL LOGIN GATE OVERLAY                         -->
+    <!-- ===================================================================== -->
+    <div id="gmailGateOverlay" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto transition-opacity duration-500">
+        <div class="relative w-full max-w-md rounded-3xl bg-[#0A0A0A] border border-white/15 p-6 sm:p-8 shadow-[0_0_80px_rgba(255,255,255,0.08)] my-auto">
+            <!-- Top Emblem -->
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-white via-zinc-300 to-zinc-600 p-[1.5px] shadow-xl mb-3.5">
+                    <div class="w-full h-full bg-[#050505] rounded-[15px] flex items-center justify-center font-display font-bold text-xl tracking-tight text-chrome">
+                        MH
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-300 mb-2">
+                    MH JUNEL Official Hub
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">এক ক্লিকে প্রবেশ করুন</h2>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                    Gmail মুখস্থ না থাকলেও সমস্যা নেই! নিচের বাটনে ট্যাপ করে আপনার ফোনে থাকা <strong class="text-zinc-200">Gmail</strong> বাছাই করুন।
+                </p>
+            </div>
+
+            <!-- PRIMARY: Continue with Google Button -->
+            <div class="space-y-3">
+                <button type="button" id="googlePickerBtn" onclick="triggerGoogleAccountPicker()"
+                        class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-3 shadow-[0_0_35px_rgba(255,255,255,0.28)] active:scale-95">
+                    <!-- Official Multicolor Google G Logo -->
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <span>Continue with Google (ফোনের Gmail বাছুন)</span>
+                </button>
+
+                <!-- Google One-Tap SDK Button Placeholder -->
+                <div id="g_id_signin_container" class="flex justify-center"></div>
+
+                <!-- Interactive Native-Style Saved Device Accounts Chooser -->
+                <div id="savedDeviceAccountsBox" class="hidden rounded-2xl bg-white/[0.03] border border-white/10 p-3 space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-[11px] font-semibold text-zinc-400">ডিভাইসে সেভ থাকা অ্যাকাউন্ট:</span>
+                        <span class="text-[10px] text-emerald-400 font-medium">১-ট্যাপ লগইন</span>
+                    </div>
+                    <div id="savedDeviceAccountsList" class="space-y-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="relative my-5 flex items-center justify-center">
+                <div class="border-t border-white/10 w-full"></div>
+                <span class="bg-[#0A0A0A] px-3 text-[11px] uppercase tracking-wider text-zinc-500 shrink-0">অথবা অটোফিল / দ্রুত প্রবেশ</span>
+                <div class="border-t border-white/10 w-full"></div>
+            </div>
+
+            <!-- Browser Autofill Email Form + Zero-Typing Instant Guest Access -->
+            <form id="gmailLoginForm" autocomplete="on" onsubmit="handleVisitorGmailLogin(event)" class="space-y-3">
+                <div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-3.5 flex items-center text-red-400 text-sm">
+                            <i class="fa-brands fa-google"></i>
+                        </span>
+                        <input type="email" id="visitorGmailInput" name="email" autocomplete="email" required
+                               placeholder="ট্যাপ করলে ফোনের সেভ করা Gmail দেখাবে..."
+                               class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#050505] border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors">
+                    </div>
+                    <p id="gmailGateError" class="hidden text-xs text-red-400 mt-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>দয়া করে একটি সঠিক @gmail.com ঠিকানা সিলেক্ট করুন।</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="submit" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Gmail দিয়ে ঢুকুন</span>
+                    </button>
+                    <button type="button" onclick="instantGuestLogin()" class="py-3 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>দ্রুত প্রবেশ (টাইপ ছাড়াই)</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-500">
+                <span><i class="fa-solid fa-shield-check text-emerald-400 mr-1"></i> নিরাপদ ভিজিটর অ্যাক্সেস</span>
+                <span>MH JUNEL &copy; <span id="gateYear">2026</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Native-Style Google Account Chooser Popup Modal -->
+    <div id="nativeAccountChooserModal" onclick="closeAccountChooserModal(event)" class="fixed inset-0 z-[75] hidden bg-black/80 backdrop-blur-md p-4 flex items-center justify-center">
+        <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-3xl bg-[#111114] border border-white/15 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <h4 class="font-bold text-base text-white">Choose an account</h4>
+                </div>
+                <button onclick="closeAccountChooserModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-400 mb-4">to continue to <strong class="text-white">MH JUNEL</strong></p>
+
+            <div id="chooserModalAccountList" class="space-y-2 mb-4 max-h-56 overflow-y-auto">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-white/10">
+                <button type="button" onclick="focusAutofillFromChooser()" class="w-full p-3 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/10 flex items-center gap-3 text-left transition-colors">
+                    <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-300 text-xs">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </span>
+                    <div>
+                        <div class="text-xs font-bold text-white">Use another account (ফোনের অটোফিল)</div>
+                        <div class="text-[11px] text-zinc-400">ব্রাউজারে সেভ থাকা Gmail থেকে বাছুন</div>
+                    </div>
+                </button>
+                <button type="button" onclick="closeAccountChooserModal(); instantGuestLogin();" class="w-full p-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 flex items-center gap-3 text-left transition-colors">
+                    <span class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-300 text-xs">
+                        <i class="fa-solid fa-bolt"></i>
+                    </span>
+                    <div>
+                        <div class="text-xs font-bold text-emerald-300">দ্রুত প্রবেশ (টাইপ ছাড়াই)</div>
+                        <div class="text-[11px] text-emerald-400/80">কোনো Gmail ছাড়াই সরাসরি ওয়েবসাইট দেখুন</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING GLASS NAVIGATION BAR                                         -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-8">
+        <nav class="max-w-5xl mx-auto rounded-2xl bg-[#0A0A0A]/85 backdrop-blur-xl border border-white/10 px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-2xl shadow-black/90">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-white via-zinc-300 to-zinc-600 p-[1px] shadow-lg group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-full h-full bg-[#050505] rounded-[11px] flex items-center justify-center font-display font-bold text-sm tracking-tighter text-white">
+                        MH
+                    </div>
+                </div>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-white group-hover:text-zinc-300 transition-colors">
+                    MH JUNEL
+                </span>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+                <a href="#home" class="hover:text-white transition-colors">হোম</a>
+                <a href="#socials" class="hover:text-white transition-colors">সোশ্যাল মিডিয়া</a>
+                <a href="#prompt-studio" class="hover:text-white transition-colors flex items-center gap-1.5">
+                    <span>AI গ্যালারি</span>
+                    <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-white/10 text-white font-semibold">PRO</span>
+                </a>
+                <a href="#about" class="hover:text-white transition-colors">পরিচিতি</a>
+            </div>
+
+            <!-- Right Controls: Visitor Badge, Logout & Admin Lock Button -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Logged-in Visitor Gmail Badge -->
+                <div id="visitorBadge" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs text-zinc-300 max-w-[210px]" title="Logged in Visitor">
+                    <img id="visitorAvatarImg" src="" alt="Avatar" class="hidden w-5 h-5 rounded-full object-cover shrink-0 border border-white/20">
+                    <span id="visitorAvatarChar" class="w-5 h-5 rounded-full bg-white text-black font-bold text-[10px] flex items-center justify-center shrink-0">U</span>
+                    <div class="flex flex-col leading-tight overflow-hidden">
+                        <span id="visitorBadgeName" class="truncate text-[11px] font-semibold text-white">Visitor</span>
+                        <span id="visitorBadgeEmail" class="truncate text-[10px] text-zinc-400">user@gmail.com</span>
+                    </div>
+                </div>
+
+                <!-- Visitor Logout Button -->
+                <button id="visitorLogoutBtn" onclick="logoutVisitorGmail()" title="Gmail লগআউট"
+                        class="hidden px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-zinc-400 hover:text-red-300 text-xs font-medium transition-all items-center gap-1">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span class="hidden lg:inline">Logout</span>
+                </button>
+
+                <!-- Admin Lock Button -->
+                <button id="adminToggleBtn" onclick="handleAdminButtonClick()" title="Admin Studio"
+                        class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+                    <i id="adminLockIcon" class="fa-solid fa-lock text-xs text-zinc-400"></i>
+                    <span id="adminBtnLabel" class="hidden sm:inline">Admin</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobileMenuBtn" aria-label="Menu" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-[#0A0A0A]/95 backdrop-blur-2xl border border-white/10 p-4 shadow-2xl">
+            <div class="flex flex-col space-y-2 text-sm font-medium text-zinc-300">
+                <div id="mobileVisitorInfo" class="hidden px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-zinc-400 flex items-center justify-between">
+                    <span id="mobileVisitorText" class="truncate">user@gmail.com</span>
+                    <button onclick="logoutVisitorGmail()" class="text-red-400 font-semibold ml-2 shrink-0">Logout</button>
+                </div>
+                <a href="#home" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">হোম (Home)</a>
+                <a href="#socials" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">সোশ্যাল মিডিয়া (5 Platforms)</a>
+                <a href="#prompt-studio" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors flex items-center justify-between">
+                    <span>AI ফটো ও প্রম্পট গ্যালারি</span>
+                    <span class="px-2 py-0.5 text-[10px] rounded-full bg-white text-black font-bold">PRO</span>
+                </a>
+                <a href="#about" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">পরিচিতি (About)</a>
+                <button onclick="handleAdminButtonClick(); closeMobileMenu();"
+                        class="text-left px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-200 transition-colors flex items-center justify-between">
+                    <span id="mobileAdminLabel">Admin Login (শুধুমাত্র অ্যাডমিন)</span>
+                    <i class="fa-solid fa-shield-halved text-xs text-zinc-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT                                                          -->
+    <!-- ===================================================================== -->
+    <main class="relative z-10 flex-grow">
+        
+        <!-- 2. HERO SECTION -->
+        <section id="home" class="pt-14 pb-16 sm:pt-24 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+            
+            <!-- Status Pill Badge -->
+            <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.05] border border-sky-400/20 backdrop-blur-md mb-8 shadow-inner">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-medium text-zinc-200 tracking-wide">
+                    Creative Editing Studio &bull; ফটো, ভিডিও ও AI প্রম্পট হাব
+                </span>
+            </div>
+
+            <!-- Main Brand Monogram Emblem -->
+            <div class="reveal delay-100 relative w-28 h-28 sm:w-36 sm:h-36 mx-auto mb-8 animate-float">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-400/35 via-purple-500/30 to-rose-500/25 blur-xl"></div>
+                <div class="relative w-full h-full rounded-full bg-gradient-to-b from-sky-400/50 via-purple-500/30 to-zinc-900 p-[2px] shadow-2xl">
+                    <div class="w-full h-full rounded-full bg-[#07090f] flex flex-col items-center justify-center border border-white/10">
+                        <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-chrome">MH</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-sky-300/70 mt-0.5">EDITOR</span>
+                    </div>
+                </div>
+                <!-- Verified Badge -->
+                <div class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-[#07090f] border border-sky-400/40 flex items-center justify-center shadow-lg" title="Verified Creator">
+                    <i class="fa-solid fa-circle-check text-sky-400 text-base"></i>
+                </div>
+            </div>
+
+            <!-- Main Brand Title -->
+            <h1 class="reveal delay-200 font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight leading-none mb-5">
+                <span class="text-chrome drop-shadow-[0_10px_35px_rgba(56,189,248,0.2)]">MH JUNEL</span>
+            </h1>
+
+            <!-- Tagline & Subtitle -->
+            <p class="reveal delay-300 max-w-2xl mx-auto text-base sm:text-xl text-zinc-300 font-normal leading-relaxed mb-10 px-2">
+                সিনেমাটিক কালার গ্রেডিং, প্রিমিয়াম ফটো এডিটিং এবং এক্সক্লুসিভ AI প্রম্পটের এক আধুনিক ক্রিয়েটিভ স্টুডিও। 
+                <span class="text-sky-300 font-medium">সবগুলো অফিসিয়াল সোশ্যাল মিডিয়াতে যুক্ত থাকুন।</span>
+            </p>
+
+            <!-- Hero Smooth Scroll & Quick Action Buttons -->
+            <div class="reveal delay-400 flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="#prompt-studio" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-white via-sky-50 to-white text-black font-bold text-sm sm:text-base hover:brightness-110 transition-all duration-300 flex items-center justify-center gap-2.5 shadow-[0_0_35px_rgba(56,189,248,0.3)] hover:shadow-[0_0_45px_rgba(168,85,247,0.45)] hover:-translate-y-0.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-sky-600 text-xs"></i>
+                    <span>ফটো এডিট ও প্রম্পট দেখুন</span>
+                </a>
+                <a href="#socials" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/15 text-zinc-100 font-semibold text-sm sm:text-base transition-all duration-300 flex items-center justify-center gap-2.5 hover:-translate-y-0.5">
+                    <span>সোশ্যাল মিডিয়া</span>
+                    <i class="fa-solid fa-arrow-down text-xs text-sky-400"></i>
+                </a>
+                <button onclick="copyBrandLink()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/15 text-zinc-200 font-semibold text-sm sm:text-base transition-all duration-300 flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                    <i class="fa-regular fa-copy text-purple-400"></i>
+                    <span id="copyBtnText">লিংক কপি</span>
+                </button>
+            </div>
+
+            <!-- Interactive Live Before / After Color Grading Studio Card -->
+            <div class="reveal delay-500 max-w-3xl mx-auto">
+                <div class="premium-card hud-bracket rounded-3xl p-4 sm:p-6 border border-sky-400/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)] text-left">
+                    <!-- Top Studio Window Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="ml-1.5 text-[11px] font-mono text-zinc-300 tracking-wider">MHJ_COLOR_GRADE_PREVIEW.RAW</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <!-- Live RGB Histogram Bars -->
+                            <div class="flex items-end gap-0.5 h-4 px-2 py-0.5 rounded-md bg-black/60 border border-white/10" title="Live RGB Scope">
+                                <span class="wave-bar w-1 h-full bg-rose-500 rounded-full"></span>
+                                <span class="wave-bar w-1 h-full bg-amber-400 rounded-full"></span>
+                                <span class="wave-bar w-1 h-full bg-emerald-400 rounded-full"></span>
+                                <span class="wave-bar w-1 h-full bg-sky-400 rounded-full"></span>
+                                <span class="wave-bar w-1 h-full bg-purple-400 rounded-full"></span>
+                                <span class="wave-bar w-1 h-full bg-pink-500 rounded-full"></span>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                                Interactive Slider
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Before / After Comparison Stage -->
+                    <div id="heroCompareBox" class="relative w-full h-56 sm:h-72 rounded-2xl overflow-hidden select-none cursor-ew-resize border border-white/10 bg-[#050608]">
+                        <!-- AFTER Layer (Color Graded Vivid) -->
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1100&q=85"
+                             alt="After MH JUNEL Color Grade"
+                             style="filter: contrast(1.25) saturate(1.45) brightness(1.04);"
+                             class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+
+                        <!-- BEFORE Layer (RAW Unedited Clip) -->
+                        <div id="heroBeforeClip" class="absolute inset-0 overflow-hidden pointer-events-none" style="width: 50%;">
+                            <img id="heroBeforeImg" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1100&q=85"
+                                 alt="Before RAW Flat"
+                                 style="filter: grayscale(0.45) contrast(0.82) brightness(0.92);"
+                                 class="w-full h-full object-cover max-w-none">
+                        </div>
+
+                        <!-- Labels -->
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-zinc-300 pointer-events-none">
+                            RAW &bull; BEFORE
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-sky-500/25 backdrop-blur-md border border-sky-400/40 text-[10px] font-mono uppercase tracking-wider text-sky-200 font-bold pointer-events-none">
+                            MHJ GRADE &bull; AFTER
+                        </span>
+
+                        <!-- Vertical Divider Handle -->
+                        <div id="heroCompareHandle" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_15px_rgba(255,255,255,0.9)] pointer-events-none" style="left: 50%;">
+                            <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-black shadow-xl flex items-center justify-center text-xs font-bold border-2 border-sky-400">
+                                <i class="fa-solid fa-left-right"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Timeline Keyframe Scrub Bar -->
+                    <div class="mt-3.5 flex items-center justify-between gap-3 text-[11px] font-mono text-zinc-400">
+                        <span class="flex items-center gap-1.5 text-sky-300">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>স্লাইডার টেনে Before / After দেখুন</span>
+                        </span>
+                        <div class="hidden sm:flex items-center gap-1.5">
+                            <span class="w-2 h-2 rotate-45 bg-amber-400 inline-block"></span>
+                            <span>Keyframe: Exposure +18 | Contrast +25 | LUT Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SOCIAL MEDIA SHOWCASE SECTION (ALL 5 PLATFORMS) -->
+        <section id="socials" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="reveal text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-zinc-500">Connect Everywhere</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">অফিসিয়াল সোশ্যাল মিডিয়া</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-2">নিচের ৫টি প্ল্যাটফর্মে ক্লিক করে সরাসরি MH JUNEL-এর সাথে যুক্ত হোন</p>
+            </div>
+
+            <!-- 5-Card Responsive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- 1. YouTube Card -->
+                <a href="https://www.youtube.com/@MHJ.EDITOR" target="_blank" rel="noopener noreferrer" 
+                   class="reveal delay-100 premium-card social-yt rounded-3xl p-6 flex flex-col justify-between group cursor-pointer">
+                    <div class="flex items-start justify-between mb-7">
+                        <div class="social-icon-wrap w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-2xl text-red-500">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/[0.04] flex items-center justify-center text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-display font-bold text-xl text-white">YouTube</h3>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">Subscribe</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm mt-1.5 group-hover:text-zinc-300 transition-colors">@MHJ.EDITOR &bull; এডিটিং ও ভিডিও</p>
+                    </div>
+                </a>
+
+                <!-- 2. Facebook Card -->
+                <a href="https://www.facebook.com/muzammel.hossen.junel" target="_blank" rel="noopener noreferrer" 
+                   class="reveal delay-200 premium-card social-fb rounded-3xl p-6 flex flex-col justify-between group cursor-pointer">
+                    <div class="flex items-start justify-between mb-7">
+                        <div class="social-icon-wrap w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-2xl text-blue-500">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/[0.04] flex items-center justify-center text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-display font-bold text-xl text-white">Facebook</h3>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Connect</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm mt-1.5 group-hover:text-zinc-300 transition-colors">Muzammel Hossen Junel &bull; প্রোফাইল</p>
+                    </div>
+                </a>
+
+                <!-- 3. Instagram Card -->
+                <a href="https://www.instagram.com/mh.junel/" target="_blank" rel="noopener noreferrer" 
+                   class="reveal delay-300 premium-card social-ig rounded-3xl p-6 flex flex-col justify-between group cursor-pointer">
+                    <div class="flex items-start justify-between mb-7">
+                        <div class="social-icon-wrap w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-2xl text-pink-500">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/[0.04] flex items-center justify-center text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-display font-bold text-xl text-white">Instagram</h3>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20">Follow</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm mt-1.5 group-hover:text-zinc-300 transition-colors">@mh.junel &bull; ফটো ও রিলস</p>
+                    </div>
+                </a>
+
+                <!-- 4. TikTok Card -->
+                <a href="https://www.tiktok.com/@picci_boy_6" target="_blank" rel="noopener noreferrer" 
+                   class="reveal delay-400 premium-card social-tt rounded-3xl p-6 flex flex-col justify-between group cursor-pointer">
+                    <div class="flex items-start justify-between mb-7">
+                        <div class="social-icon-wrap w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-2xl text-cyan-400">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/[0.04] flex items-center justify-center text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-display font-bold text-xl text-white">TikTok</h3>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Trending</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm mt-1.5 group-hover:text-zinc-300 transition-colors">@picci_boy_6 &bull; শর্ট ভিডিও</p>
+                    </div>
+                </a>
+
+                <!-- 5. Telegram Card -->
+                <a href="https://t.me/mh_Junel" target="_blank" rel="noopener noreferrer" 
+                   class="reveal delay-500 premium-card social-tg rounded-3xl p-6 flex flex-col justify-between group cursor-pointer sm:col-span-2 lg:col-span-2">
+                    <div class="flex items-start justify-between mb-7">
+                        <div class="social-icon-wrap w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-2xl text-sky-400">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/[0.04] flex items-center justify-center text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display font-bold text-xl text-white">Telegram</h3>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">Join Channel</span>
+                            </div>
+                            <p class="text-zinc-400 text-sm mt-1.5 group-hover:text-zinc-300 transition-colors">@mh_Junel &bull; প্রিসেট, ফাইল ও সরাসরি আপডেট</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 group-hover:translate-x-1 transition-transform">
+                            <span>টেলিগ্রামে যুক্ত হোন</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- 4. ADMIN-ONLY PHOTO EDIT & PROMPT SHOWCASE STUDIO -->
+        <section id="prompt-studio" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <!-- Section Header -->
+            <div class="reveal text-center mb-12">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300 mb-3">
+                    <i class="fa-solid fa-wand-magic-sparkles text-white"></i>
+                    <span>MH JUNEL Creative Lab</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white">ফটো এডিট ও AI প্রম্পট গ্যালারি</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
+                    MH JUNEL-এর এডিট করা ছবিগুলো ডাউনলোড করুন এবং পছন্দের প্রম্পটটি এক ক্লিকে কপি করে ব্যবহার করুন।
+                </p>
+            </div>
+
+            <!-- ADMIN-ONLY STUDIO PANEL (Hidden in Visitor Mode) -->
+            <div id="adminStudioPanel" class="hidden premium-card rounded-3xl p-5 sm:p-8 mb-14 border border-emerald-500/30 shadow-[0_0_50px_rgba(16,185,129,0.08)]">
+                <!-- Admin Status Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/10">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-400">
+                            Admin Creator Studio (শুধুমাত্র MH JUNEL)
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openGoogleConfigModal()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs text-sky-300 font-semibold transition-colors">
+                            <i class="fa-brands fa-google mr-1"></i> Google Client ID
+                        </button>
+                        <button type="button" onclick="openChangePinModal()" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-xs text-zinc-300 transition-colors">
+                            <i class="fa-solid fa-key mr-1"></i> PIN পরিবর্তন
+                        </button>
+                        <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs text-red-300 font-semibold transition-colors">
+                            <i class="fa-solid fa-lock mr-1"></i> স্টুডিও লক
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+                    
+                    <!-- Left Column: Image Uploader, Live Preview & Filter Controls -->
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                                <i class="fa-regular fa-image text-white"></i>
+                                <span>১. ছবি আপলোড ও এডিট প্রিভিউ</span>
+                            </span>
+                            <button type="button" id="resetStudioBtn" onclick="resetStudio()" class="hidden text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-left"></i> রিসেট
+                            </button>
+                        </div>
+
+                        <!-- Dropzone & Live Preview Container -->
+                        <div id="dropZone" onclick="triggerImageInput()"
+                             class="relative group cursor-pointer rounded-2xl border-2 border-dashed border-white/15 hover:border-white/40 bg-[#050505] min-h-[260px] sm:min-h-[300px] flex flex-col items-center justify-center overflow-hidden transition-all duration-300">
+                            
+                            <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+
+                            <!-- Empty Upload Placeholder -->
+                            <div id="uploadPlaceholder" class="p-6 text-center transition-transform duration-300 group-hover:scale-105">
+                                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white text-xl shadow-lg">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-white">ছবি আপলোড করুন</h4>
+                                <p class="text-xs text-zinc-400 mt-1.5 max-w-xs mx-auto">
+                                    ক্লিক করে ছবি সিলেক্ট করুন অথবা এখানে ড্র্যাগ করে ছেড়ে দিন
+                                </p>
+                                <span class="inline-block mt-4 px-4 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-white group-hover:bg-white group-hover:text-black transition-colors">
+                                    ফাইল বাছাই করুন
+                                </span>
+                            </div>
+
+                            <!-- Active Image Preview -->
+                            <img id="previewImage" src="" alt="Uploaded Preview" class="hidden w-full h-full max-h-[340px] object-cover transition-all duration-300">
+                            
+                            <!-- Preview Overlay Badge -->
+                            <div id="previewOverlay" class="hidden absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 text-xs">
+                        <!-- 5 Filter Presets + Brightness/Contrast/Saturation Sliders -->
+                        <div class="space-y-3">
+                            <div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                                ফটো এডিট ফিল্টার (Photo Filters):
+                            </div>
+                            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                                <button type="button" onclick="applyPreviewFilter('none', 'Original', this)"
+                                        class="filter-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-white text-black border border-white transition-all">
+                                    Original
+                                </button>
+                                <button type="button" onclick="applyPreviewFilter('contrast(1.18) saturate(1.35)', 'Vivid Pro', this)"
+                                        class="filter-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-white/[0.05] text-zinc-300 border border-white/10 hover:bg-white/10 transition-all">
+                                    Vivid Pro
+                                </button>
+                                <button type="button" onclick="applyPreviewFilter('contrast(1.28) saturate(0.85)', 'Moody Dark', this)"
+                                        class="filter-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-white/[0.05] text-zinc-300 border border-white/10 hover:bg-white/10 transition-all">
+                                    Moody Dark
+                                </button>
+                                <button type="button" onclick="applyPreviewFilter('grayscale(1) contrast(1.35)', 'B&W Noir', this)"
+                                        class="filter-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-white/[0.05] text-zinc-300 border border-white/10 hover:bg-white/10 transition-all">
+                                    B&W Noir
+                                </button>
+                                <button type="button" onclick="applyPreviewFilter('contrast(1.25) saturate(1.6) hue-rotate(-12deg)', 'Cyberpunk Glow', this)"
+                                        class="filter-btn col-span-2 sm:col-span-1 py-2 px-2 rounded-xl text-[11px] font-semibold bg-white/[0.05] text-zinc-300 border border-white/10 hover:bg-white/10 transition-all">
+                                    Cyberpunk
+                                </button>
+                            </div>
+
+                            <!-- Brightness, Contrast & Saturation Sliders -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                                <div class="bg-[#050608] border border-white/10 rounded-xl px-3 py-2">
+                                    <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                                        <span>Brightness</span>
+                                        <span id="brightnessVal">100%</span>
+                                    </div>
+                                    <input type="range" id="brightnessSlider" min="60" max="150" value="100" oninput="updateLiveAdjustments()" class="w-full accent-sky-400 cursor-pointer h-1.5 bg-zinc-800 rounded-lg">
+                                </div>
+                                <div class="bg-[#050608] border border-white/10 rounded-xl px-3 py-2">
+                                    <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                                        <span>Contrast</span>
+                                        <span id="contrastVal">100%</span>
+                                    </div>
+                                    <input type="range" id="contrastSlider" min="70" max="160" value="100" oninput="updateLiveAdjustments()" class="w-full accent-purple-400 cursor-pointer h-1.5 bg-zinc-800 rounded-lg">
+                                </div>
+                                <div class="bg-[#050608] border border-white/10 rounded-xl px-3 py-2">
+                                    <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                                        <span>Saturation</span>
+                                        <span id="saturationVal">100%</span>
+                                    </div>
+                                    <input type="range" id="saturationSlider" min="0" max="180" value="100" oninput="updateLiveAdjustments()" class="w-full accent-rose-400 cursor-pointer h-1.5 bg-zinc-800 rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Prompt Composer, Quick Tags & Publish Button -->
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="promptInput" class="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-terminal text-white"></i>
+                                    <span>২. ছবির প্রম্পট লিখুন (AI Prompt)</span>
+                                </label>
+                                <span id="charCount" class="text-[11px] text-zinc-500">0 chars</span>
+                            </div>
+
+                            <!-- Post Title Input -->
+                            <input type="text" id="creatorNameInput" placeholder="পোস্টের টাইটেল (যেমন: MH JUNEL • Dark Portrait Edit)"
+                                   class="w-full mb-3 px-4 py-2.5 rounded-xl bg-[#050505] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40 transition-colors">
+
+                            <!-- Prompt Textarea -->
+                            <textarea id="promptInput" rows="5" oninput="updateCharCount()"
+                                      placeholder="এখানে ছবির প্রম্পট লিখুন যাতে ভিজিটররা কপি করতে পারে... যেমন: Ultra realistic dark moody portrait, cinematic silver rim lighting, 85mm lens, 8k resolution..."
+                                      class="w-full p-4 rounded-2xl bg-[#050505] border border-white/10 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/40 transition-colors resize-none leading-relaxed"></textarea>
+
+                            <!-- Quick Style Tags -->
+                            <div class="mt-3">
+                                <span class="text-[11px] text-zinc-500 block mb-2">কুইক প্রম্পট ট্যাগ যুক্ত করুন:</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="appendPromptTag('Cinematic dark lighting, dramatic shadows')"
+                                            class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/15 border border-white/10 text-xs text-zinc-300 transition-colors">
+                                        + Cinematic
+                                    </button>
+                                    <button type="button" onclick="appendPromptTag('4K DSLR portrait, 85mm f/1.4, bokeh background')"
+                                            class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/15 border border-white/10 text-xs text-zinc-300 transition-colors">
+                                        + 4K DSLR
+                                    </button>
+                                    <button type="button" onclick="appendPromptTag('Cyberpunk neon rim glow, ultra sharp details')"
+                                            class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/15 border border-white/10 text-xs text-zinc-300 transition-colors">
+                                        + Neon Glow
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Publish to Gallery Button -->
+                        <div class="pt-2">
+                            <button type="button" id="publishBtn" onclick="publishToShowcase()"
+                                    class="w-full py-4 px-6 rounded-2xl bg-white hover:bg-zinc-200 text-black font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5 shadow-[0_0_30px_rgba(255,255,255,0.25)] active:scale-95">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span id="publishBtnText">গ্যালারিতে পাবলিশ করুন</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Gallery Header -->
+            <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                        <span>এডিট রেজাল্ট ও প্রম্পট কালেকশন</span>
+                        <span id="showcaseCount" class="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-semibold text-zinc-300">3</span>
+                    </h3>
+                    <p class="text-zinc-400 text-xs sm:text-sm mt-1">
+                        যেকোনো ছবি বড় করে দেখুন, সরাসরি ডাউনলোড করুন অথবা প্রম্পট কপি করুন।
+                    </p>
+                </div>
+            </div>
+
+            <!-- Showcase Cards Grid -->
+            <div id="showcaseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ABOUT / BRAND PHILOSOPHY SECTION -->
+        <section id="about" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="reveal premium-card rounded-3xl p-7 sm:p-10 border border-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-8 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-zinc-500">Brand Story</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">কেন <span class="text-chrome">MH JUNEL</span>?</h3>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                            আধুনিক ডিজিটাল যুগে মানসম্মত ভিজ্যুয়াল কনটেন্ট, ক্রিয়েটিভ ফটো এডিটিং এবং ট্রেন্ডিং আইডিয়া নিয়ে কাজ করছে <strong class="text-white">MH JUNEL</strong>। আমাদের লক্ষ্য হলো দর্শকদের জন্য প্রিমিয়াম অভিজ্ঞতা এবং সৃজনশীল রিসোর্স সবার মাঝে পৌঁছে দেওয়া।
+                        </p>
+                    </div>
+                    <div class="md:col-span-4 grid grid-cols-2 gap-3 text-center">
+                        <div class="p-4 rounded-2xl bg-[#050505] border border-white/10">
+                            <div class="font-display font-bold text-2xl text-white">5+</div>
+                            <div class="text-xs text-zinc-400 mt-1">প্ল্যাটফর্ম</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#050505] border border-white/10">
+                            <div class="font-display font-bold text-2xl text-white">24/7</div>
+                            <div class="text-xs text-zinc-400 mt-1">ক্রিয়েটিভিটি</div>
+                        </div>
+                        <div class="col-span-2 p-4 rounded-2xl bg-[#050505] border border-white/10">
+                            <div class="font-display font-bold text-sm text-emerald-400">100% Authentic</div>
+                            <div class="text-xs text-zinc-400 mt-1">Official Brand Hub</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 5. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-10 border-t border-white/10 bg-[#050505]/90 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display font-bold text-base tracking-wider text-white">MH JUNEL</span>
+                <span class="text-zinc-600">&bull;</span>
+                <span class="text-xs text-zinc-400">&copy; <span id="year">2026</span> All Rights Reserved.</span>
+            </div>
+            <div class="flex items-center gap-4 text-zinc-400 text-sm">
+                <a href="https://www.youtube.com/@MHJ.EDITOR" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="hover:text-red-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.facebook.com/muzammel.hossen.junel" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-blue-500 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/mh.junel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-pink-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@picci_boy_6" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://t.me/mh_Junel" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[85] px-5 py-3 rounded-2xl bg-zinc-900/95 backdrop-blur-xl border border-white/15 text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">সফল হয়েছে!</span>
+    </div>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div id="lightboxModal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl p-4 sm:p-6 flex items-center justify-center">
+        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full rounded-3xl bg-[#0A0A0A] border border-white/15 overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <h4 id="modalTitle" class="font-bold text-sm sm:text-base text-white">MH JUNEL Showcase</h4>
+                </div>
+                <button onclick="closeLightbox()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-[#050505] flex items-center justify-center max-h-[50vh] overflow-hidden">
+                <img id="modalImage" src="" alt="Full Result Preview" crossorigin="anonymous" class="w-full h-full max-h-[50vh] object-contain">
+            </div>
+
+            <div class="p-5 sm:p-6 bg-[#0A0A0A] border-t border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">AI Prompt</span>
+                    <span id="modalFilterTag" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300">Original</span>
+                </div>
+                <p id="modalPrompt" class="text-sm text-zinc-200 bg-[#050505] border border-white/10 rounded-2xl p-4 leading-relaxed max-h-24 overflow-y-auto"></p>
+                <div class="mt-4 flex flex-col sm:flex-row justify-end gap-3">
+                    <button onclick="downloadModalPhoto()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download Photo</span>
+                    </button>
+                    <button onclick="copyModalPrompt()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="modalCopyBtnText">Copy Prompt</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login PIN Modal -->
+    <div id="adminLoginModal" onclick="closeAdminLoginModal(event)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xl p-4 flex items-center justify-center">
+        <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-3xl bg-[#0A0A0A] border border-white/15 p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base text-white">Admin Verification</h4>
+                        <p class="text-[11px] text-zinc-400">শুধুমাত্র MH JUNEL-এর জন্য</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitAdminPin(event)" class="space-y-4">
+                <div>
+                    <label for="adminPinInput" class="block text-xs text-zinc-400 mb-1.5">অ্যাডমিন পিন (Admin PIN) দিন:</label>
+                    <input type="password" id="adminPinInput" maxlength="12" placeholder="••••" required
+                           class="w-full px-4 py-3 rounded-2xl bg-[#050505] border border-white/15 text-center text-xl tracking-[0.4em] text-white focus:outline-none focus:border-white transition-colors">
+                    <p class="text-[11px] text-zinc-500 mt-2 text-center">ডিফল্ট পিন: <span class="text-zinc-300 font-mono">1234</span> (ভেতর থেকে পরিবর্তন করতে পারবেন)</p>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)]">
+                    আনলক করুন (Unlock Studio)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Admin PIN Modal -->
+    <div id="changePinModal" onclick="closeChangePinModal(event)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xl p-4 flex items-center justify-center">
+        <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-3xl bg-[#0A0A0A] border border-white/15 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h4 class="font-bold text-base text-white">নতুন Admin PIN সেট করুন</h4>
+                <button onclick="closeChangePinModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveNewAdminPin(event)" class="space-y-4">
+                <input type="password" id="newPinInput" maxlength="12" placeholder="নতুন পিন লিখুন (কমপক্ষে ৪ ডিজিট)" required
+                       class="w-full px-4 py-3 rounded-2xl bg-[#050505] border border-white/15 text-center text-lg tracking-[0.3em] text-white focus:outline-none focus:border-white">
+                <button type="submit" class="w-full py-3 rounded-2xl bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all">
+                    পিন সেভ করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Google OAuth Client ID Setup Modal -->
+    <div id="googleConfigModal" onclick="closeGoogleConfigModal(event)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xl p-4 flex items-center justify-center">
+        <div onclick="event.stopPropagation()" class="w-full max-w-md rounded-3xl bg-[#0A0A0A] border border-white/15 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-brands fa-google text-sky-400"></i>
+                    <h4 class="font-bold text-base text-white">Google OAuth Client ID সেটআপ</h4>
+                </div>
+                <button onclick="closeGoogleConfigModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                Google Cloud Console থেকে পাওয়া আপনার <strong class="text-zinc-200">Web OAuth Client ID</strong> এখানে বসালে ভিজিটরদের ফোনের সব Gmail অ্যাকাউন্ট পপ-আপে দেখাবে।
+            </p>
+            <form onsubmit="saveGoogleClientId(event)" class="space-y-4">
+                <div>
+                    <label for="googleClientIdInput" class="block text-[11px] font-semibold text-zinc-400 mb-1.5">Google OAuth Client ID:</label>
+                    <input type="text" id="googleClientIdInput" placeholder="1234567890-abcxyz.apps.googleusercontent.com"
+                           class="w-full px-4 py-3 rounded-2xl bg-[#050505] border border-white/15 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-sky-400">
+                </div>
+                <div class="flex gap-2.5">
+                    <button type="submit" class="flex-1 py-3 rounded-2xl bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm transition-all">
+                        Client ID সেভ করুন
+                    </button>
+                    <button type="button" onclick="clearGoogleClientId()" class="px-4 py-3 rounded-2xl bg-white/5 hover:bg-red-500/20 border border-white/10 text-xs text-zinc-300 hover:text-red-300">
+                        রিসেট
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE CLIENT-SIDE JAVASCRIPT                                       -->
+    <!-- ===================================================================== -->
+    <script>
+        const DEFAULT_GOOGLE_CLIENT_ID = "";
+
+        const STORAGE_KEYS = {
+            VISITOR_SESSION: 'mh_junel_visitor_session_v2',
+            SAVED_ACCOUNTS: 'mh_junel_saved_device_accounts_v2',
+            GOOGLE_CLIENT_ID: 'mh_junel_google_client_id_v2',
+            ADMIN_PIN: 'mh_junel_admin_pin_v2',
+            SHOWCASE_POSTS: 'mh_junel_showcase_posts_v2'
+        };
+
+        // 3 Pre-loaded Sample Showcase Items
+        const DEFAULT_SHOWCASE_ITEMS = [
+            {
+                id: 'sample-1',
+                title: 'MH JUNEL &bull; Dark Luxury Portrait',
+                tag: 'Moody Dark',
+                filter: 'contrast(1.25) brightness(0.88)',
+                image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+                prompt: 'Ultra-realistic dark moody studio portrait, dramatic silver rim lighting, pure obsidian black background, 85mm f/1.4 DSLR lens, sharp eyes, luxury editorial aesthetic, 8K resolution.'
+            },
+            {
+                id: 'sample-2',
+                title: 'MH JUNEL &bull; Cyber Night Street',
+                tag: 'Vivid Pro',
+                filter: 'contrast(1.18) saturate(1.35)',
+                image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80',
+                prompt: 'Cinematic night street fashion photography, subtle cyan and silver reflections on wet asphalt, shallow depth of field, high contrast color grading, photorealistic, 4K.'
+            },
+            {
+                id: 'sample-3',
+                title: 'MH JUNEL &bull; Monochrome Noir Edit',
+                tag: 'B&W Noir',
+                filter: 'grayscale(1) contrast(1.35)',
+                image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+                prompt: 'High-contrast black and white fine art male portrait, dramatic key light, crisp facial texture, timeless monochrome cinema look, Leica M11 50mm f/1.2, 8K.'
+            }
+        ];
+
+        // Global State
+        let isAdminAuthenticated = false;
+        let uploadedImageDataUrl = '';
+        let baseFilterCss = 'none';
+        let currentFilterCss = 'none';
+        let currentFilterName = 'Original';
+        let activeModalItem = null;
+        let showcaseItems = [];
+        let toastTimer = null;
+
+        function byId(id) {
+            return document.getElementById(id);
+        }
+
+        function initYear() {
+            const currentYear = new Date().getFullYear();
+            const yearEl = byId('year');
+            const gateYearEl = byId('gateYear');
+            if (yearEl) yearEl.textContent = currentYear;
+            if (gateYearEl) gateYearEl.textContent = currentYear;
+        }
+
+        window.showToast = function(msg) {
+            const toast = byId('toast');
+            const toastMessage = byId('toastMessage');
+            if (!toast || !toastMessage) return;
+
+            toastMessage.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        };
+
+        // ==========================================
+        // 1. VISITOR ONE-CLICK GMAIL LOGIN GATE & CHOOSER
+        // ==========================================
+        function getActiveGoogleClientId() {
+            try {
+                return localStorage.getItem(STORAGE_KEYS.GOOGLE_CLIENT_ID) || DEFAULT_GOOGLE_CLIENT_ID;
+            } catch (e) {
+                return DEFAULT_GOOGLE_CLIENT_ID;
+            }
+        }
+
+        function decodeGoogleJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join(''));
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function initGoogleIdentityServices() {
+            const clientId = getActiveGoogleClientId();
+            if (!clientId || typeof google === 'undefined' || !google.accounts || !google.accounts.id) return;
+
+            try {
+                google.accounts.id.initialize({
+                    client_id: clientId,
+                    callback: (response) => {
+                        if (response && response.credential) {
+                            const payload = decodeGoogleJwt(response.credential);
+                            if (payload && payload.email) {
+                                window.completeVisitorSignIn({
+                                    name: payload.name || payload.email.split('@')[0],
+                                    email: payload.email,
+                                    avatar: payload.picture || ''
+                                });
+                            }
+                        }
+                    },
+                    auto_select: false,
+                    cancel_on_tap_outside: false
+                });
+
+                const btnContainer = byId('g_id_signin_container');
+                if (btnContainer) {
+                    btnContainer.innerHTML = '';
+                    google.accounts.id.renderButton(btnContainer, {
+                        theme: 'filled_black',
+                        size: 'large',
+                        shape: 'pill',
+                        width: 320,
+                        text: 'continue_with'
+                    });
+                }
+            } catch (e) {
+                console.warn('GIS initialization error:', e);
+            }
+        }
+
+        window.completeVisitorSignIn = function({ name, email, avatar = '' }) {
+            const cleanEmail = (email || '').trim().toLowerCase();
+            const cleanName = (name || cleanEmail.split('@')[0] || 'Visitor').trim();
+            const session = {
+                name: cleanName,
+                email: cleanEmail,
+                avatar: avatar,
+                loggedInAt: Date.now()
+            };
+
+            try {
+                localStorage.setItem(STORAGE_KEYS.VISITOR_SESSION, JSON.stringify(session));
+                const rawList = localStorage.getItem(STORAGE_KEYS.SAVED_ACCOUNTS);
+                let accounts = rawList ? JSON.parse(rawList) : [];
+                if (!Array.isArray(accounts)) accounts = [];
+                accounts = accounts.filter(acc => acc.email !== cleanEmail);
+                accounts.unshift({ name: cleanName, email: cleanEmail, avatar: avatar });
+                localStorage.setItem(STORAGE_KEYS.SAVED_ACCOUNTS, JSON.stringify(accounts.slice(0, 5)));
+            } catch (e) {}
+
+            closeAccountChooserModal();
+            applyVisitorSessionUI(session);
+            hideGmailGate();
+            showToast(`স্বাগতম, ${cleanName}! লগইন সফল হয়েছে।`);
+        };
+
+        window.triggerGoogleAccountPicker = async function() {
+            const clientId = getActiveGoogleClientId();
+            if (clientId && typeof google !== 'undefined' && google.accounts) {
+                try {
+                    google.accounts.id.prompt();
+                    if (google.accounts.oauth2) {
+                        const tokenClient = google.accounts.oauth2.initTokenClient({
+                            client_id: clientId,
+                            scope: 'openid profile email',
+                            prompt: 'select_account',
+                            callback: async (tokenResponse) => {
+                                if (tokenResponse && tokenResponse.access_token) {
+                                    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                                        headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                                    });
+                                    const profile = await res.json();
+                                    if (profile && profile.email) {
+                                        window.completeVisitorSignIn({
+                                            name: profile.name || profile.email.split('@')[0],
+                                            email: profile.email,
+                                            avatar: profile.picture || ''
+                                        });
+                                    }
+                                }
+                            }
+                        });
+                        tokenClient.requestAccessToken();
+                    }
+                    return;
+                } catch (e) {
+                    console.warn('Google OAuth fallback:', e);
+                }
+            }
+
+            // Open interactive native-style Google Account Chooser popup
+            openAccountChooserModal();
+        };
+
+        function getSavedDeviceAccounts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SAVED_ACCOUNTS);
+                const accounts = raw ? JSON.parse(raw) : [];
+                return Array.isArray(accounts) ? accounts : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function openAccountChooserModal() {
+            const modal = byId('nativeAccountChooserModal');
+            const listEl = byId('chooserModalAccountList');
+            const accounts = getSavedDeviceAccounts();
+
+            if (listEl) {
+                if (accounts.length > 0) {
+                    listEl.innerHTML = accounts.map((acc, idx) => `
+                        <button type="button" onclick="loginWithSavedAccount(${idx})"
+                                class="w-full flex items-center justify-between p-3 rounded-2xl bg-[#050505] hover:bg-white/10 border border-white/10 transition-all text-left group">
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                ${acc.avatar
+                                    ? `<img src="${acc.avatar}" alt="${acc.name}" class="w-9 h-9 rounded-full object-cover shrink-0">`
+                                    : `<span class="w-9 h-9 rounded-full bg-gradient-to-br from-white to-zinc-400 text-black font-bold text-sm flex items-center justify-center shrink-0">${(acc.name || 'G').charAt(0).toUpperCase()}</span>`
+                                }
+                                <div class="overflow-hidden">
+                                    <div class="text-xs font-bold text-white truncate">${acc.name}</div>
+                                    <div class="text-[11px] text-zinc-400 truncate">${acc.email}</div>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-white transition-colors"></i>
+                        </button>
+                    `).join('');
+                } else {
+                    listEl.innerHTML = `
+                        <div class="p-3.5 rounded-2xl bg-[#050505] border border-white/10 text-xs text-zinc-400 text-center">
+                            নিচে থেকে আপনার ফোনের অটোফিল Gmail সিলেক্ট করুন অথবা <strong class="text-emerald-300">দ্রুত প্রবেশ</strong> চাপুন।
+                        </div>
+                    `;
+                }
+            }
+
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        window.closeAccountChooserModal = function(event) {
+            if (!event || event.target.id === 'nativeAccountChooserModal') {
+                const modal = byId('nativeAccountChooserModal');
+                if (modal) modal.classList.add('hidden');
+            }
+        };
+
+        window.focusAutofillFromChooser = function() {
+            closeAccountChooserModal();
+            const emailInput = byId('visitorGmailInput');
+            if (emailInput) {
+                emailInput.focus();
+                emailInput.click();
+                showToast('ফোনের সেভ করা Gmail সিলেক্ট করুন!');
+            }
+        };
+
+        window.instantGuestLogin = function() {
+            const randomId = Math.floor(1000 + Math.random() * 9000);
+            window.completeVisitorSignIn({
+                name: `MH Fan #${randomId}`,
+                email: `guest.${randomId}@gmail.com`,
+                avatar: ''
+            });
+        };
+
+        function renderSavedDeviceAccounts() {
+            const box = byId('savedDeviceAccountsBox');
+            const list = byId('savedDeviceAccountsList');
+            if (!box || !list) return;
+
+            const accounts = getSavedDeviceAccounts();
+            if (accounts.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            list.innerHTML = accounts.map((acc, idx) => `
+                <button type="button" onclick="loginWithSavedAccount(${idx})"
+                        class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#050505] hover:bg-white/10 border border-white/10 transition-all text-left group">
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        ${acc.avatar
+                            ? `<img src="${acc.avatar}" alt="${acc.name}" class="w-8 h-8 rounded-full object-cover shrink-0">`
+                            : `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-white to-zinc-400 text-black font-bold text-xs flex items-center justify-center shrink-0">${(acc.name || 'G').charAt(0).toUpperCase()}</span>`
+                        }
+                        <div class="overflow-hidden">
+                            <div class="text-xs font-bold text-white truncate">${acc.name}</div>
+                            <div class="text-[11px] text-zinc-400 truncate">${acc.email}</div>
+                        </div>
+                    </div>
+                    <span class="text-xs text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0 ml-2">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        window.loginWithSavedAccount = function(index) {
+            const accounts = getSavedDeviceAccounts();
+            if (accounts[index]) {
+                window.completeVisitorSignIn(accounts[index]);
+            }
+        };
+
+        function checkVisitorSession() {
+            renderSavedDeviceAccounts();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.VISITOR_SESSION);
+                if (!raw) {
+                    showGmailGate();
+                    return;
+                }
+                const session = JSON.parse(raw);
+                if (session && session.email && session.email.toLowerCase().includes('@')) {
+                    applyVisitorSessionUI(session);
+                    hideGmailGate();
+                } else {
+                    showGmailGate();
+                }
+            } catch (err) {
+                showGmailGate();
+            }
+        }
+
+        function showGmailGate() {
+            renderSavedDeviceAccounts();
+            const overlay = byId('gmailGateOverlay');
+            if (overlay) overlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideGmailGate() {
+            const overlay = byId('gmailGateOverlay');
+            if (overlay) overlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        window.handleVisitorGmailLogin = function(event) {
+            if (event) event.preventDefault();
+            const emailInput = byId('visitorGmailInput');
+            const errorEl = byId('gmailGateError');
+            if (!emailInput) return;
+
+            const email = emailInput.value.trim().toLowerCase();
+            const gmailRegex = /^[a-z0-9._%+-]+@gmail\.com$/;
+            if (!gmailRegex.test(email)) {
+                if (errorEl) errorEl.classList.remove('hidden');
+                emailInput.focus();
+                return;
+            }
+
+            if (errorEl) errorEl.classList.add('hidden');
+            const derivedName = email.split('@')[0].replace(/[._]/g, ' ');
+            const formattedName = derivedName.replace(/\b\w/g, l => l.toUpperCase());
+
+            window.completeVisitorSignIn({
+                name: formattedName,
+                email: email,
+                avatar: ''
+            });
+        };
+
+        function applyVisitorSessionUI(session) {
+            const badge = byId('visitorBadge');
+            const avatarImg = byId('visitorAvatarImg');
+            const avatarChar = byId('visitorAvatarChar');
+            const badgeName = byId('visitorBadgeName');
+            const badgeEmail = byId('visitorBadgeEmail');
+            const logoutBtn = byId('visitorLogoutBtn');
+            const mobileInfo = byId('mobileVisitorInfo');
+            const mobileText = byId('mobileVisitorText');
+
+            if (session.avatar && avatarImg) {
+                avatarImg.src = session.avatar;
+                avatarImg.classList.remove('hidden');
+                if (avatarChar) avatarChar.classList.add('hidden');
+            } else {
+                if (avatarImg) avatarImg.classList.add('hidden');
+                if (avatarChar) {
+                    avatarChar.classList.remove('hidden');
+                    avatarChar.textContent = (session.name || 'U').charAt(0).toUpperCase();
+                }
+            }
+
+            if (badgeName) badgeName.textContent = session.name || 'Visitor';
+            if (badgeEmail) badgeEmail.textContent = session.email;
+            if (badge) badge.classList.remove('hidden');
+            if (logoutBtn) {
+                logoutBtn.classList.remove('hidden');
+                logoutBtn.classList.add('flex');
+            }
+            if (mobileInfo) mobileInfo.classList.remove('hidden');
+            if (mobileText) mobileText.textContent = `${session.name} (${session.email})`;
+        }
+
+        window.logoutVisitorGmail = function() {
+            try {
+                localStorage.removeItem(STORAGE_KEYS.VISITOR_SESSION);
+            } catch (e) {}
+
+            const badge = byId('visitorBadge');
+            const logoutBtn = byId('visitorLogoutBtn');
+            const mobileInfo = byId('mobileVisitorInfo');
+            const emailInput = byId('visitorGmailInput');
+
+            if (badge) badge.classList.add('hidden');
+            if (logoutBtn) {
+                logoutBtn.classList.add('hidden');
+                logoutBtn.classList.remove('flex');
+            }
+            if (mobileInfo) mobileInfo.classList.add('hidden');
+            if (emailInput) emailInput.value = '';
+
+            showGmailGate();
+            showToast('আপনি সফলভাবে লগআউট করেছেন।');
+        };
+
+        // Admin Google Client ID Modal Handlers
+        window.openGoogleConfigModal = function() {
+            const modal = byId('googleConfigModal');
+            const input = byId('googleClientIdInput');
+            if (input) input.value = getActiveGoogleClientId();
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeGoogleConfigModal = function(event) {
+            if (!event || event.target.id === 'googleConfigModal') {
+                const modal = byId('googleConfigModal');
+                if (modal) modal.classList.add('hidden');
+            }
+        };
+
+        window.saveGoogleClientId = function(event) {
+            if (event) event.preventDefault();
+            const input = byId('googleClientIdInput');
+            if (!input) return;
+            const val = input.value.trim();
+            try {
+                localStorage.setItem(STORAGE_KEYS.GOOGLE_CLIENT_ID, val);
+            } catch (e) {}
+            initGoogleIdentityServices();
+            closeGoogleConfigModal();
+            showToast('Google OAuth Client ID সেভ হয়েছে!');
+        };
+
+        window.clearGoogleClientId = function() {
+            try {
+                localStorage.removeItem(STORAGE_KEYS.GOOGLE_CLIENT_ID);
+            } catch (e) {}
+            const input = byId('googleClientIdInput');
+            if (input) input.value = '';
+            closeGoogleConfigModal();
+            showToast('Google Client ID রিসেট করা হয়েছে।');
+        };
+
+        // ==========================================
+        // NAVIGATION & MOBILE MENU
+        // ==========================================
+        function initNavigation() {
+            const mobileMenuBtn = byId('mobileMenuBtn');
+            const mobileMenu = byId('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenu) mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        window.closeMobileMenu = function() {
+            const mobileMenu = byId('mobileMenu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+        };
+
+        window.copyBrandLink = function() {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('MH JUNEL ওয়েবসাইট লিংক কপি হয়েছে!');
+                const btnText = byId('copyBtnText');
+                if (btnText) {
+                    btnText.textContent = 'কপি হয়েছে!';
+                    setTimeout(() => { btnText.textContent = 'লিংক কপি'; }, 2500);
+                }
+            } catch (err) {
+                showToast('লিংক কপি করা সম্ভব হয়নি');
+            }
+            document.body.removeChild(tempInput);
+        };
+
+        // ==========================================
+        // 3. ADMIN MODE & PIN MANAGEMENT
+        // ==========================================
+        function getAdminPin() {
+            try {
+                return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || '1234';
+            } catch (e) {
+                return '1234';
+            }
+        }
+
+        window.handleAdminButtonClick = function() {
+            if (isAdminAuthenticated) {
+                const studio = byId('prompt-studio');
+                if (studio) studio.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                const loginModal = byId('adminLoginModal');
+                const pinInput = byId('adminPinInput');
+                if (loginModal) loginModal.classList.remove('hidden');
+                if (pinInput) setTimeout(() => pinInput.focus(), 100);
+            }
+        };
+
+        window.closeAdminLoginModal = function(event) {
+            if (!event || event.target.id === 'adminLoginModal') {
+                const loginModal = byId('adminLoginModal');
+                const pinInput = byId('adminPinInput');
+                if (loginModal) loginModal.classList.add('hidden');
+                if (pinInput) pinInput.value = '';
+            }
+        };
+
+        window.submitAdminPin = function(event) {
+            if (event) event.preventDefault();
+            const pinInput = byId('adminPinInput');
+            if (!pinInput) return;
+
+            if (pinInput.value.trim() === getAdminPin()) {
+                isAdminAuthenticated = true;
+                closeAdminLoginModal();
+                updateRoleUI();
+                showToast('স্বাগতম MH JUNEL! Admin Studio আনলক হয়েছে।');
+                const studio = byId('prompt-studio');
+                if (studio) studio.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                showToast('ভুল PIN! সঠিক Admin PIN দিন।');
+                pinInput.value = '';
+                pinInput.focus();
+            }
+        };
+
+        window.logoutAdmin = function() {
+            isAdminAuthenticated = false;
+            updateRoleUI();
+            showToast('Admin Studio লক করা হয়েছে।');
+        };
+
+        window.openChangePinModal = function() {
+            const modal = byId('changePinModal');
+            const input = byId('newPinInput');
+            if (modal) modal.classList.remove('hidden');
+            if (input) setTimeout(() => input.focus(), 100);
+        };
+
+        window.closeChangePinModal = function(event) {
+            if (!event || event.target.id === 'changePinModal') {
+                const modal = byId('changePinModal');
+                const input = byId('newPinInput');
+                if (modal) modal.classList.add('hidden');
+                if (input) input.value = '';
+            }
+        };
+
+        window.saveNewAdminPin = function(event) {
+            if (event) event.preventDefault();
+            const input = byId('newPinInput');
+            if (!input) return;
+
+            const newPin = input.value.trim();
+            if (newPin.length < 4) {
+                showToast('কমপক্ষে ৪ ডিজিটের PIN দিন!');
+                return;
+            }
+            try {
+                localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, newPin);
+            } catch (e) {}
+            closeChangePinModal();
+            showToast('নতুন Admin PIN সেভ হয়েছে!');
+        };
+
+        function updateRoleUI() {
+            const studioPanel = byId('adminStudioPanel');
+            const lockIcon = byId('adminLockIcon');
+            const adminBtnLabel = byId('adminBtnLabel');
+            const mobileAdminLabel = byId('mobileAdminLabel');
+            const adminToggleBtn = byId('adminToggleBtn');
+
+            if (isAdminAuthenticated) {
+                if (studioPanel) studioPanel.classList.remove('hidden');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-unlock text-xs text-emerald-400';
+                if (adminBtnLabel) adminBtnLabel.textContent = 'Studio Active';
+                if (mobileAdminLabel) mobileAdminLabel.textContent = 'Admin Studio Active ✓';
+                if (adminToggleBtn) adminToggleBtn.classList.add('border-emerald-500/40', 'bg-emerald-500/10');
+            } else {
+                if (studioPanel) studioPanel.classList.add('hidden');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock text-xs text-zinc-400';
+                if (adminBtnLabel) adminBtnLabel.textContent = 'Admin';
+                if (mobileAdminLabel) mobileAdminLabel.textContent = 'Admin Login (শুধুমাত্র অ্যাডমিন)';
+                if (adminToggleBtn) adminToggleBtn.classList.remove('border-emerald-500/40', 'bg-emerald-500/10');
+            }
+            renderShowcaseGrid();
+        }
+
+        // ==========================================
+        // SHOWCASE DATA PERSISTENCE & PHOTO STUDIO
+        // ==========================================
+        function loadShowcaseItems() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SHOWCASE_POSTS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        showcaseItems = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            showcaseItems = [...DEFAULT_SHOWCASE_ITEMS];
+        }
+
+        function saveShowcaseItems() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.SHOWCASE_POSTS, JSON.stringify(showcaseItems));
+            } catch (e) {
+                showToast('স্টোরেজ পূর্ণ! পুরনো কিছু পোস্ট ডিলিট করুন।');
+            }
+        }
+
+        window.triggerImageInput = function() {
+            const input = byId('imageInput');
+            if (input) input.click();
+        };
+
+        function compressImageDataUrl(dataUrl, maxWidth = 850, quality = 0.8) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        window.handleImageUpload = function(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            processImageFile(file);
+        };
+
+        function processImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('দয়া করে একটি সঠিক ছবি (Image) সিলেক্ট করুন!');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                uploadedImageDataUrl = await compressImageDataUrl(e.target.result);
+                const previewImg = byId('previewImage');
+                const placeholder = byId('uploadPlaceholder');
+                const overlay = byId('previewOverlay');
+                const resetBtn = byId('resetStudioBtn');
+
+                if (previewImg) {
+                    previewImg.src = uploadedImageDataUrl;
+                    previewImg.style.filter = currentFilterCss;
+                    previewImg.classList.remove('hidden');
+                }
+                if (placeholder) placeholder.classList.add('hidden');
+                if (overlay) overlay.classList.remove('hidden');
+                if (resetBtn) resetBtn.classList.remove('hidden');
+                showToast('ছবি আপলোড হয়েছে! নিচ থেকে ফিল্টার ও প্রম্পট দিন।');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function initDropZone() {
+            const dropZone = byId('dropZone');
+            if (!dropZone) return;
+
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add('border-white', 'bg-white/[0.04]');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('border-white', 'bg-white/[0.04]');
+                });
+            });
+            dropZone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer ? e.dataTransfer.files : null;
+                if (files && files.length > 0) {
+                    processImageFile(files[0]);
+                }
+            });
+        }
+
+        window.applyPreviewFilter = function(filterCss, filterName, btnEl) {
+            baseFilterCss = filterCss;
+            currentFilterName = filterName;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-black', 'border-white');
+                btn.classList.add('bg-white/[0.05]', 'text-zinc-300', 'border-white/10');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-white/[0.05]', 'text-zinc-300', 'border-white/10');
+                btnEl.classList.add('bg-white', 'text-black', 'border-white');
+            }
+            updateLiveAdjustments();
+        };
+
+        window.updateLiveAdjustments = function() {
+            const brightnessSlider = byId('brightnessSlider');
+            const contrastSlider = byId('contrastSlider');
+            const saturationSlider = byId('saturationSlider');
+            const brightnessVal = byId('brightnessVal');
+            const contrastVal = byId('contrastVal');
+            const saturationVal = byId('saturationVal');
+            const previewImg = byId('previewImage');
+            const activeFilterLabel = byId('activeFilterLabel');
+
+            const brightness = brightnessSlider ? brightnessSlider.value : 100;
+            const contrast = contrastSlider ? contrastSlider.value : 100;
+            const saturation = saturationSlider ? saturationSlider.value : 100;
+
+            if (brightnessVal) brightnessVal.textContent = `${brightness}%`;
+            if (contrastVal) contrastVal.textContent = `${contrast}%`;
+            if (saturationVal) saturationVal.textContent = `${saturation}%`;
+
+            const adjFilter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
+            currentFilterCss = baseFilterCss === 'none' ? adjFilter : `${baseFilterCss} ${adjFilter}`;
+
+            if (previewImg) previewImg.style.filter = currentFilterCss;
+            if (activeFilterLabel) activeFilterLabel.textContent = `Filter: ${currentFilterName}`;
+        };
+
+        window.updateCharCount = function() {
+            const input = byId('promptInput');
+            const counter = byId('charCount');
+            if (input && counter) {
+                counter.textContent = `${input.value.length} chars`;
+            }
+        };
+
+        window.appendPromptTag = function(tagText) {
+            const input = byId('promptInput');
+            if (!input) return;
+            const currentVal = input.value.trim();
+            input.value = currentVal ? `${currentVal}, ${tagText}` : tagText;
+            updateCharCount();
+            input.focus();
+        };
+
+        window.resetStudio = function() {
+            uploadedImageDataUrl = '';
+            const imageInput = byId('imageInput');
+            const previewImg = byId('previewImage');
+            const placeholder = byId('uploadPlaceholder');
+            const overlay = byId('previewOverlay');
+            const resetBtn = byId('resetStudioBtn');
+            const promptInput = byId('promptInput');
+            const creatorNameInput = byId('creatorNameInput');
+            const brightnessSlider = byId('brightnessSlider');
+            const contrastSlider = byId('contrastSlider');
+            const saturationSlider = byId('saturationSlider');
+
+            if (imageInput) imageInput.value = '';
+            if (previewImg) {
+                previewImg.classList.add('hidden');
+                previewImg.src = '';
+            }
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (overlay) overlay.classList.add('hidden');
+            if (resetBtn) resetBtn.classList.add('hidden');
+            if (promptInput) promptInput.value = '';
+            if (creatorNameInput) creatorNameInput.value = '';
+            if (brightnessSlider) brightnessSlider.value = 100;
+            if (contrastSlider) contrastSlider.value = 100;
+            if (saturationSlider) saturationSlider.value = 100;
+
+            updateCharCount();
+            const firstFilterBtn = document.querySelector('.filter-btn');
+            applyPreviewFilter('none', 'Original', firstFilterBtn);
+        };
+
+        window.publishToShowcase = function() {
+            if (!isAdminAuthenticated) {
+                showToast('শুধুমাত্র Admin আপলোড করতে পারবেন!');
+                return;
+            }
+            const promptInput = byId('promptInput');
+            const titleInput = byId('creatorNameInput');
+            const promptVal = promptInput ? promptInput.value.trim() : '';
+            const postTitle = titleInput && titleInput.value.trim() ? titleInput.value.trim() : 'MH JUNEL &bull; Custom Edit';
+
+            if (!uploadedImageDataUrl) {
+                showToast('আগে একটি ছবি আপলোড করুন!');
+                return;
+            }
+            if (!promptVal) {
+                showToast('ছবির জন্য একটি প্রম্পট লিখুন!');
+                if (promptInput) promptInput.focus();
+                return;
+            }
+
+            const newItem = {
+                id: 'post-' + Date.now(),
+                title: postTitle,
+                tag: currentFilterName,
+                filter: currentFilterCss,
+                image: uploadedImageDataUrl,
+                prompt: promptVal
+            };
+
+            showcaseItems.unshift(newItem);
+            saveShowcaseItems();
+            renderShowcaseGrid();
+            resetStudio();
+            showToast('ছবি ও প্রম্পট গ্যালারিতে পাবলিশ হয়েছে!');
+        };
+
+        window.deleteShowcasePost = function(index) {
+            if (!isAdminAuthenticated) return;
+            showcaseItems.splice(index, 1);
+            saveShowcaseItems();
+            renderShowcaseGrid();
+            showToast('পোস্ট ডিলিট করা হয়েছে!');
+        };
+
+        function copyTextToClipboard(text, onSuccess) {
+            if (!text || !text.trim()) {
+                showToast('কপি করার জন্য কোনো প্রম্পট নেই!');
+                return;
+            }
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                if (onSuccess) onSuccess();
+            } catch (err) {
+                showToast('কপি করতে সমস্যা হয়েছে');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function downloadEditedPhoto(item) {
+            if (!item || !item.image) return;
+            showToast('ছবি ডাউনলোড প্রস্তুত হচ্ছে...');
+
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.naturalWidth || img.width;
+                    canvas.height = img.naturalHeight || img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.filter = item.filter || 'none';
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const link = document.createElement('a');
+                    link.download = `MH-JUNEL-Edit-${Date.now()}.jpg`;
+                    link.href = canvas.toDataURL('image/jpeg', 0.92);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    showToast('ছবি ডাউনলোড শুরু হয়েছে!');
+                } catch (e) {
+                    const link = document.createElement('a');
+                    link.href = item.image;
+                    link.target = '_blank';
+                    link.download = 'MH-JUNEL-Photo.jpg';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            };
+            img.onerror = () => {
+                window.open(item.image, '_blank');
+            };
+            img.src = item.image;
+        }
+
+        window.downloadCardPhoto = function(index) {
+            downloadEditedPhoto(showcaseItems[index]);
+        };
+
+        window.downloadModalPhoto = function() {
+            downloadEditedPhoto(activeModalItem);
+        };
+
+        function renderShowcaseGrid() {
+            const grid = byId('showcaseGrid');
+            const countBadge = byId('showcaseCount');
+            if (!grid) return;
+            if (countBadge) countBadge.textContent = showcaseItems.length;
+
+            if (showcaseItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 rounded-3xl bg-white/[0.02] border border-white/10 text-zinc-400 text-sm">
+                        এখনো কোনো পোস্ট যুক্ত করা হয়নি।
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = showcaseItems.map((item, index) => `
+                <div class="premium-card rounded-3xl overflow-hidden flex flex-col justify-between group border border-white/10">
+                    <!-- Image Result Preview -->
+                    <div onclick="openLightbox(${index})" class="relative h-64 w-full bg-[#050505] overflow-hidden cursor-pointer">
+                        <img src="${item.image}" alt="${item.title}"
+                             style="filter: ${item.filter};"
+                             onerror="this.src='https://placehold.co/600x400/0a0a0a/ffffff?text=MH+JUNEL+Preview'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20"></div>
+                        
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-zinc-200">
+                            ${item.tag}
+                        </div>
+
+                        <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                            ${isAdminAuthenticated ? `
+                                <button type="button" onclick="event.stopPropagation(); deleteShowcasePost(${index});"
+                                        class="w-8 h-8 rounded-full bg-red-600/90 hover:bg-red-500 text-white flex items-center justify-center text-xs shadow-lg transition-colors" title="পোস্ট ডিলিট করুন">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            ` : ''}
+                            <div class="w-8 h-8 rounded-full bg-black/75 backdrop-blur-md border border-white/10 flex items-center justify-center text-white text-xs opacity-85 group-hover:opacity-100 transition-opacity" title="বড় করে দেখুন">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-3 left-4 right-4">
+                            <p class="text-xs sm:text-sm font-semibold text-white truncate">${item.title}</p>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Text & Visitor Actions -->
+                    <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                        <div class="bg-[#050505] border border-white/[0.07] rounded-2xl p-3.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block mb-1">AI Prompt:</span>
+                            <p class="text-xs text-zinc-300 leading-relaxed line-clamp-3">${item.prompt}</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="downloadCardPhoto(${index})"
+                                    class="py-2.5 px-3 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 active:scale-95">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Download Photo</span>
+                            </button>
+                            <button type="button" onclick="copyCardPrompt(${index}, this)"
+                                    class="py-2.5 px-3 rounded-xl bg-white text-black hover:bg-zinc-200 font-bold text-xs transition-all flex items-center justify-center gap-1.5 active:scale-95">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy Prompt</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.copyCardPrompt = function(index, btnEl) {
+            const item = showcaseItems[index];
+            if (!item) return;
+            copyTextToClipboard(item.prompt, () => {
+                showToast('প্রম্পট কপি করা হয়েছে!');
+                if (btnEl) {
+                    const originalHtml = btnEl.innerHTML;
+                    btnEl.innerHTML = `<i class="fa-solid fa-check"></i> <span>Copied!</span>`;
+                    btnEl.classList.add('bg-emerald-400', 'text-black');
+                    setTimeout(() => {
+                        btnEl.innerHTML = originalHtml;
+                        btnEl.classList.remove('bg-emerald-400');
+                    }, 2000);
+                }
+            });
+        };
+
+        window.openLightbox = function(index) {
+            const item = showcaseItems[index];
+            if (!item) return;
+            activeModalItem = item;
+
+            const modal = byId('lightboxModal');
+            const modalImg = byId('modalImage');
+            const modalTitle = byId('modalTitle');
+            const modalFilterTag = byId('modalFilterTag');
+            const modalPrompt = byId('modalPrompt');
+
+            if (modalTitle) modalTitle.innerHTML = item.title;
+            if (modalFilterTag) modalFilterTag.textContent = `Style: ${item.tag}`;
+            if (modalPrompt) modalPrompt.textContent = item.prompt;
+            if (modalImg) {
+                modalImg.src = item.image;
+                modalImg.style.filter = item.filter;
+            }
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeLightbox = function(event) {
+            if (!event || event.target.id === 'lightboxModal') {
+                const modal = byId('lightboxModal');
+                if (modal) modal.classList.add('hidden');
+            }
+        };
+
+        window.copyModalPrompt = function() {
+            if (!activeModalItem) return;
+            copyTextToClipboard(activeModalItem.prompt, () => {
+                showToast('প্রম্পট কপি হয়েছে!');
+                const btnText = byId('modalCopyBtnText');
+                if (btnText) {
+                    btnText.textContent = 'Copied! ✓';
+                    setTimeout(() => {
+                        btnText.textContent = 'Copy Prompt';
+                    }, 2000);
+                }
+            });
+        };
+
+        // ==========================================
+        // VISUAL POLISH: SPOTLIGHT, SCROLL REVEAL & PARTICLES
+        // ==========================================
+        // VISUAL POLISH: EDITING TIMELINE CANVAS, BEFORE/AFTER SLIDER & PARTICLES
+        // ==========================================
+        function initHeroBeforeAfterSlider() {
+            const box = byId('heroCompareBox');
+            const beforeClip = byId('heroBeforeClip');
+            const beforeImg = byId('heroBeforeImg');
+            const handle = byId('heroCompareHandle');
+            if (!box || !beforeClip || !handle) return;
+
+            let isDragging = false;
+            let userInteracted = false;
+            let autoPhase = 0;
+
+            function syncBeforeImgWidth() {
+                if (beforeImg && box) {
+                    beforeImg.style.width = `${box.offsetWidth}px`;
+                }
+            }
+            syncBeforeImgWidth();
+            window.addEventListener('resize', syncBeforeImgWidth);
+
+            function setSliderPercent(pct) {
+                const clamped = Math.max(8, Math.min(92, pct));
+                beforeClip.style.width = `${clamped}%`;
+                handle.style.left = `${clamped}%`;
+            }
+
+            function updateFromClientX(clientX) {
+                const rect = box.getBoundingClientRect();
+                const pct = ((clientX - rect.left) / rect.width) * 100;
+                setSliderPercent(pct);
+            }
+
+            box.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                userInteracted = true;
+                updateFromClientX(e.clientX);
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) updateFromClientX(e.clientX);
+            });
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            box.addEventListener('touchstart', (e) => {
+                userInteracted = true;
+                if (e.touches && e.touches[0]) updateFromClientX(e.touches[0].clientX);
+            }, { passive: true });
+            box.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) updateFromClientX(e.touches[0].clientX);
+            }, { passive: true });
+
+            // Smooth automatic breathing sweep until user drags
+            function autoSweep() {
+                if (!userInteracted) {
+                    autoPhase += 0.022;
+                    const pct = 50 + Math.sin(autoPhase) * 26;
+                    setSliderPercent(pct);
+                }
+                requestAnimationFrame(autoSweep);
+            }
+            autoSweep();
+        }
+
+        function initLiveTimecodeAndScrollBar() {
+            const scrollBar = byId('timelineScrollBar');
+            const timecodeEl = byId('hudTimecode');
+
+            window.addEventListener('scroll', () => {
+                if (!scrollBar) return;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+                scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+            }, { passive: true });
+
+            if (timecodeEl) {
+                let frame = 18;
+                let sec = 24;
+                let min = 1;
+                setInterval(() => {
+                    frame++;
+                    if (frame >= 60) {
+                        frame = 0;
+                        sec++;
+                        if (sec >= 60) {
+                            sec = 0;
+                            min = (min + 1) % 60;
+                        }
+                    }
+                    const pad = (n) => String(n).padStart(2, '0');
+                    timecodeEl.textContent = `00:${pad(min)}:${pad(sec)}:${pad(frame)}`;
+                }, 45);
+            }
+        }
+
+        function initVisualEffects() {
+            document.querySelectorAll('.premium-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                });
+            });
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            const canvas = byId('ambientCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let waveOffset = 0;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            class StudioNode {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.6;
+                    this.speedX = (Math.random() - 0.5) * 0.35;
+                    this.speedY = (Math.random() - 0.5) * 0.35 - 0.12;
+                    this.isKeyframe = Math.random() > 0.72;
+                    const palette = ['rgba(56, 189, 248,', 'rgba(168, 85, 247,', 'rgba(244, 63, 94,', 'rgba(255, 255, 255,'];
+                    this.colorPrefix = palette[Math.floor(Math.random() * palette.length)];
+                    this.opacity = Math.random() * 0.5 + 0.15;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                        this.reset();
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = `${this.colorPrefix} ${this.opacity})`;
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    if (this.isKeyframe) {
+                        // Editing timeline diamond keyframe
+                        ctx.rotate(Math.PI / 4);
+                        ctx.fillRect(-this.size * 1.4, -this.size * 1.4, this.size * 2.8, this.size * 2.8);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function initParticles() {
+                resizeCanvas();
+                particles = [];
+                const count = Math.min(Math.floor(window.innerWidth / 20), 60);
+                for (let i = 0; i < count; i++) particles.push(new StudioNode());
+            }
+
+            function drawAudioTimelineWave() {
+                const baseY = canvas.height - 28;
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+                ctx.lineWidth = 1.2;
+                for (let x = 0; x < canvas.width; x += 6) {
+                    const y = baseY + Math.sin(x * 0.015 + waveOffset) * 8 * Math.cos(x * 0.005 - waveOffset * 0.5);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                waveOffset += 0.035;
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                drawAudioTimelineWave();
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', initParticles);
+            initParticles();
+            animateParticles();
+        }
+
+        // Boot Application Safely on Window Load
+        window.onload = function() {
+            initYear();
+            initNavigation();
+            initDropZone();
+            loadShowcaseItems();
+            renderShowcaseGrid();
+            checkVisitorSession();
+            initGoogleIdentityServices();
+            initHeroBeforeAfterSlider();
+            initLiveTimecodeAndScrollBar();
+            initVisualEffects();
+        };
+    </script>
+</body>
+</html>
